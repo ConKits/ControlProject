@@ -2,7 +2,7 @@
 % This project is for control and 2DoF manipulator for the sake of the cbl,
 % The design has two links and two revolut joints and one end effector at the end of the link two
 % which is modeled as a point mass.
-clear; clc;
+clear; clc; close all;
 % Physical Parameters:
  % Inertias:
  param.I1=3; param.I2=3;
@@ -23,6 +23,10 @@ clear; clc;
  Kp_min=minimumKp(qo,qd,err_dis,param); % find an approximate kp values from the gravity compensation
  Kp=eye(2,2)*Kp_min*1.5; 
  Kd=eye(2,2)*10;
+
+%Absolute cordinates of the EndEffector from the Psi0
+% PoEE=robot(qo,param) 
+% PdEE=robot(qd,param)
 
 % Run the sim: 
 sim("CBLSim.slx");
@@ -78,3 +82,5 @@ addpath("D:\UTwente\04_Quartile\Control System Design for Robotics\Project\")
 open("CBLSim.slx");
 sim("CBLSim.slx");
 
+%% Plot trajectory from qo to qd:
+EE_trajectory=robot(q2,param);
