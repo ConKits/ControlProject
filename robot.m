@@ -28,11 +28,11 @@ axis(ax1, 'equal');
 xlabel(ax1, 'X');
 ylabel(ax1, 'Y');
 zlabel(ax1, 'Z');
-view(ax1, [-1, -0.2, 0.25]);
+view(ax1, [-1, -0.2, 0.75]);
 
 xlim(ax1, [-100, 100]);
 ylim(ax1, [-100, 100]);
-zlim(ax1, [-100, 1000]);
+zlim(ax1, [-100, 100]);
 axis(ax1, 'manual');
 
 
@@ -44,10 +44,10 @@ pEE(i,:)=(Hs{end}(1:3, 4));
 plot3(ax1, pEE(:, 1), pEE(:, 2), pEE(:, 3), 'k--', 'LineWidth', 2);
 pause(0.1)
 end
-xlim([-100 100]);
-ylim([-100 100]);
-zlim([-100 100]);
-axis(ax1, 'manual');
+% xlim([-100 100]);
+% ylim([-100 100]);
+% zlim([-100 100]);
+% axis(ax1, 'manual');
 
 pEE=pEE/100;
 end

@@ -1,0 +1,48 @@
+# ===============================
+# MATLAB autosave & backup files
+# ===============================
+*.asv
+*.m~ 
+*.autosave
+*.bak
+*.orig
+
+# ===============================
+# MATLAB generated files
+# ===============================
+*.mex*
+*.p
+*.slxc
+*.slddc
+*.req
+
+# ===============================
+# MATLAB session & cache
+# ===============================
+.matlab/
+matlab_crash_dump.*
+*.log
+
+# ===============================
+# Simulink generated folders
+# ===============================
+slprj/
+codegen/
+*_ert_rtw/
+*_grt_rtw/
+*_rtw/
+work/
+
+# ===============================
+# Temporary data (often large)
+# ===============================
+*.mat
+*.tmp
+
+# ===============================
+# OS junk
+# ===============================
+.DS_Store
+Thumbs.db
+*.pdf
+*.docx

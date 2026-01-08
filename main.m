@@ -29,8 +29,9 @@ clear; clc; close all;
 % PdEE=robot(qd,param)
 
 % Run the sim: 
-sim("CBLSim.slx");
-
+%sim("CBLSim.slx");
+q2=squeeze(qTrajectory);
+q2=q2';
 function [Kp_dis]=minimumKp(qo,qd,err_dis,param)
 % The propotionsl gain Kp is calculated from the desired error and the
 % difference between the gravity compensation of the intial and desired
@@ -83,4 +84,8 @@ open("CBLSim.slx");
 sim("CBLSim.slx");
 
 %% Plot trajectory from qo to qd:
+% This section runs the direct kinematics from the MDK part to visualise
+% the movement and the configuration of the manipulator after the
+% calculating the trajectory of the angle joints.
+
 EE_trajectory=robot(q2,param);
