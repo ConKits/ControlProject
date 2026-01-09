@@ -17,21 +17,25 @@ clear; clc; close all;
 % Control Parameters:
  % Initial Conditions:
    qo=[0; 5*pi/6]; dqo=[0; 0]; ddqo=[0; 0];
+   %Step-Ramp function parameters:
+   ti=[0;0]; % time to initialise the ramp
+   a=20; % Slope of the ramp
  % Reference values:
    qd=[pi/3; pi/2]; err_dis=[0.5; 0.5]; 
  % Control Values:
  Kp_min=minimumKp(qo,qd,err_dis,param); % find an approximate kp values from the gravity compensation
  Kp=eye(2,2)*Kp_min*1.5; 
- Kd=eye(2,2)*10;
-
-%Absolute cordinates of the EndEffector from the Psi0
-% PoEE=robot(qo,param) 
-% PdEE=robot(qd,param)
+ Kd=eye(2,2)*20; % find a function that calculate Kd values like the Kp 
 
 % Run the sim: 
-%sim("CBLSim.slx");
+sim("CBLSim.slx");
+
+% Plot trajectory from the MDK function.
 q2=squeeze(qTrajectory);
 q2=q2';
+EE_trajectory=robot(q2,param);
+
+
 function [Kp_dis]=minimumKp(qo,qd,err_dis,param)
 % The propotionsl gain Kp is calculated from the desired error and the
 % difference between the gravity compensation of the intial and desired
@@ -78,14 +82,19 @@ function [Kp_dis]=minimumKp(qo,qd,err_dis,param)
     Kp_dis=norm(dif)/norm(err_dis)*eye(2,2);
     %Kp_dis=err_dis*dif'%*eye(2,2);
 end
-%% Run Simulation:
-addpath("D:\UTwente\04_Quartile\Control System Design for Robotics\Project\")
-open("CBLSim.slx");
-sim("CBLSim.slx");
 
-%% Plot trajectory from qo to qd:
-% This section runs the direct kinematics from the MDK part to visualise
-% the movement and the configuration of the manipulator after the
-% calculating the trajectory of the angle joints.
 
-EE_trajectory=robot(q2,param);
+% %% Run Simulation:
+% addpath("D:\UTwente\04_Quartile\Control System Design for Robotics\Project\")
+% open("CBLSim.slx");
+% sim("CBLSim.slx");
+% 
+% %% Plot trajectory from qo to qd:
+% % This section runs the direct kinematics from the MDK part to visualise
+% % the movement and the configuration of the manipulator after the
+% % calculating the trajectory of the angle joints.
+% 
+% EE_trajectory=robot(q2,param);
+%Absolute cordinates of the EndEffector from the Psi0
+% PoEE=robot(qo,param) 
+% PdEE=robot(qd,param)

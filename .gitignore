@@ -15,6 +15,7 @@
 *.slxc
 *.slddc
 *.req
+*.slx.original
 
 # ===============================
 # MATLAB session & cache
